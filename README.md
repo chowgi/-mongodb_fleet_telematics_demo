@@ -46,7 +46,7 @@ A progressive demo series showing how EROAD can leverage MongoDB Atlas for fleet
 Understand your fleet through powerful aggregation pipelines. Calculate max speed per vehicle, identify harsh braking events, and compute driver safety scores. Features interactive visualizations including color-coded driver safety scores and harsh braking incident charts. **This notebook creates a time series collection that will be used in Act 3.**
 
 ### Act 2: Geospatial Tracking (02_geospatial_tracking.ipynb)
-Location intelligence for real-time fleet management. Find vehicles within proximity, track geofence boundaries, and query by geographic regions.
+Location intelligence for real-time fleet management. Find vehicles within proximity, track geofence boundaries, and query by geographic regions. Includes an interactive map visualization of geofence polygons with color-coded vehicle markers.
 
 ### Act 3: Time Series Trends (03_timeseries_trends.ipynb)
 Discover temporal patterns and anomalies in the telemetry data created in Act 1. Analyze speed trends over time, hourly event distributions, and daily operational patterns. Includes a beautiful 24-hour activity pattern visualization and advanced $setWindowFields moving averages with matplotlib charts. **Note: Run Act 1 first to create the telemetry data.**
@@ -108,8 +108,8 @@ Each notebook is designed to run standalone in Colab:
 1. Upload the `.ipynb` file to Colab
 2. Install dependencies in the first cell:
    ```python
-   !pip install pymongo voyageai faker python-dotenv matplotlib pandas
-   ```
+  !pip install pymongo voyageai faker python-dotenv matplotlib pandas folium
+  ```
 3. Add your API keys when prompted
 4. Run all cells sequentially
 
