@@ -43,13 +43,13 @@ A progressive demo series showing how to leverage MongoDB Atlas for fleet telema
 ## 📚 Demo Story Flow
 
 ### Act 1: Fleet Analytics (01_fleet_analytics.ipynb)
-Understand your fleet through powerful aggregation pipelines. Calculate max speed per vehicle, identify harsh braking events, and compute driver safety scores. Features interactive visualizations including color-coded driver safety scores and harsh braking incident charts. **This notebook creates a time series collection that will be used in Act 3.**
+Understand your fleet through powerful aggregation pipelines. Calculate max speed per vehicle, identify harsh braking events, and compute driver safety scores. Features interactive visualizations including color-coded driver safety scores and harsh braking incident charts.
 
 ### Act 2: Geospatial Tracking (02_geospatial_tracking.ipynb)
 Location intelligence for real-time fleet management. Find vehicles within proximity, track geofence boundaries, and query by geographic regions. Includes an interactive map visualization of geofence polygons with color-coded vehicle markers.
 
 ### Act 3: Time Series Trends (03_timeseries_trends.ipynb)
-Discover temporal patterns and anomalies in the telemetry data created in Act 1. Analyze speed trends over time, hourly event distributions, and daily operational patterns. Includes a beautiful 24-hour activity pattern visualization and advanced $setWindowFields moving averages with matplotlib charts. **Note: Run Act 1 first to create the telemetry data.**
+Discover temporal patterns and anomalies in the telemetry data created in Act 1. Analyze speed trends over time, hourly event distributions, and daily operational patterns. Includes a beautiful 24-hour activity pattern visualization and advanced $setWindowFields moving averages with matplotlib charts.
 
 ### Act 4: Incident Search (04_incident_search.ipynb)
 Efficiently find needles in haystacks using MongoDB Atlas Search. Full-text search through 100 incident reports with fuzzy matching and relevance ranking. Demonstrates searching across multiple fields and combining search with filters.
@@ -126,15 +126,16 @@ The demo notebooks create realistic fleet telematics data:
 
 ## 🧹 Cleanup
 
-Each notebook includes a cleanup cell at the end to remove test collections. Collections are prefixed with `fleet_demo_*` for easy identification.
+- **Notebook 00**: Cleans up all the collections (which also deletes the indexes)
 
 ## 📊 Visualizations
 
-The notebooks include professional matplotlib visualizations:
+The notebooks include professional matplotlib and folium visualizations:
 - **Driver Safety Scores**: Color-coded risk levels (red/yellow/green) showing top 15 problematic drivers
 - **Harsh Braking Events**: Horizontal bar chart with gradient colors for quick driver identification
 - **24-Hour Activity Pattern**: Time series bar chart showing fleet activity throughout the day with peak hour identification
 - **Moving Averages**: Advanced $setWindowFields demonstration with time-based sliding windows
+- **Geofence Map**: Interactive folium map showing polygon geofences with color-coded vehicle markers (green inside, red outside)
 
 ## 📖 Use Cases
 
@@ -149,9 +150,8 @@ Perfect for:
 ## 📝 Notes
 
 - All data is mock/synthetic for demonstration purposes
-- Real demo implementation would use MCP for database operations
-- Demo scenarios include authentication, error handling, and connection pooling examples
-- Notebooks generate ~10x more data than originally designed for better statistical analysis
 - Incident data is defined in `incident_data.py` module for reusability and maintainability
 - Notebooks 4 and 5 share the same incident collection to demonstrate incremental feature addition
+- Data insertion is idempotent - running notebooks multiple times will reuse existing data
+- Notebook 00 provides centralized cleanup of all demo collections
 
