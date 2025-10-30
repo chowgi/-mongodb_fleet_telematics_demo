@@ -52,10 +52,10 @@ Location intelligence for real-time fleet management. Find vehicles within proxi
 Discover temporal patterns and anomalies in the telemetry data created in Act 1. Analyze speed trends over time, hourly event distributions, and daily operational patterns. Includes a beautiful 24-hour activity pattern visualization and advanced $setWindowFields moving averages with matplotlib charts. **Note: Run Act 1 first to create the telemetry data.**
 
 ### Act 4: Incident Search (04_incident_search.ipynb)
-Efficiently find needles in haystacks using MongoDB Atlas Search. Full-text search through incident reports with fuzzy matching and relevance ranking.
+Efficiently find needles in haystacks using MongoDB Atlas Search. Full-text search through 100 incident reports with fuzzy matching and relevance ranking. Demonstrates searching across multiple fields and combining search with filters.
 
 ### Act 5: AI-Powered Similarity (05_ai_similarity_search.ipynb)
-Leverage vector search to discover similar incidents automatically. Use Voyage AI embeddings to find related events based on semantic similarity.
+Leverage vector search to discover similar incidents automatically. Uses the same incident collection from Act 4, enhanced with Voyage AI embeddings. Demonstrates semantic similarity search and how to add embeddings to existing data.
 
 ## 🗄️ MongoDB Atlas Setup
 
@@ -119,9 +119,10 @@ The demo notebooks create realistic EROAD telematics data:
 - **Notebook 1**: Creates 25 vehicles, 20 drivers, and ~2,700 telemetry events (300-500 events/day over 7 days) in a time series collection
 - **Notebook 2**: Creates 30 vehicle locations with geospatial coordinates
 - **Notebook 3**: Uses the telemetry data from Notebook 1 for time series analysis with advanced window functions
-- **Notebook 4**: Creates 10 incident reports with detailed descriptions
-- **Notebook 5**: Uses incident data with Voyage AI embeddings for semantic search
-- **Locations**: New Zealand-focused coordinates (Auckland, Wellington regions)
+- **Notebook 4**: Creates 100 incident reports with detailed descriptions using realistic templates (distributed across Mechanical Failure, Collision, Maintenance, and Safety Event types)
+- **Notebook 5**: Enhances the same incident collection from Notebook 4 with Voyage AI embeddings for semantic search
+- **Locations**: New Zealand-focused coordinates across 15 major locations
+- **Incident Templates**: 51 unique incident descriptions covering various scenarios
 
 ## 🧹 Cleanup
 
@@ -151,4 +152,6 @@ Perfect for:
 - Real EROAD implementation would use MCP for database operations
 - Production scenarios would include authentication, error handling, and connection pooling
 - Notebooks generate ~10x more data than originally designed for better statistical analysis
+- Incident data is defined in `incident_data.py` module for reusability and maintainability
+- Notebooks 4 and 5 share the same incident collection to demonstrate incremental feature addition
 
