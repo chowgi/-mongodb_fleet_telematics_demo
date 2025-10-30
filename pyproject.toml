@@ -1,7 +1,7 @@
 [project]
-name = "mongodb-eroad-demo"
+name = "mongodb-fleet-demo"
 version = "0.1.0"
-description = "MongoDB Atlas demonstration notebooks for EROAD telematics"
+description = "MongoDB Atlas demonstration notebooks for fleet telematics"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

@@ -1,5 +1,5 @@
 """
-Incident report data for EROAD fleet telematics demo.
+Incident report data for fleet telematics demo.
 Contains realistic incident descriptions with varied severities, types, and locations.
 """
 

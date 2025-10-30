@@ -1,6 +1,6 @@
-# MongoDB EROAD Telematics Demo - Jupyter Notebooks
+# MongoDB Fleet Telematics Demo - Jupyter Notebooks
 
-A progressive demo series showing how EROAD can leverage MongoDB Atlas for fleet telematics analytics. Each notebook tells part of a cohesive story from basic fleet analytics to advanced AI-powered search.
+A progressive demo series showing how to leverage MongoDB Atlas for fleet telematics analytics. Each notebook tells part of a cohesive story from basic fleet analytics to advanced AI-powered search.
 
 ## 🚀 Quick Start
 
@@ -115,7 +115,7 @@ Each notebook is designed to run standalone in Colab:
 
 ## 📊 Mock Data
 
-The demo notebooks create realistic EROAD telematics data:
+The demo notebooks create realistic fleet telematics data:
 - **Notebook 1**: Creates 25 vehicles, 20 drivers, and ~2,700 telemetry events (300-500 events/day over 7 days) in a time series collection
 - **Notebook 2**: Creates 30 vehicle locations with geospatial coordinates
 - **Notebook 3**: Uses the telemetry data from Notebook 1 for time series analysis with advanced window functions
@@ -149,8 +149,8 @@ Perfect for:
 ## 📝 Notes
 
 - All data is mock/synthetic for demonstration purposes
-- Real EROAD implementation would use MCP for database operations
-- Production scenarios would include authentication, error handling, and connection pooling
+- Real demo implementation would use MCP for database operations
+- Demo scenarios include authentication, error handling, and connection pooling examples
 - Notebooks generate ~10x more data than originally designed for better statistical analysis
 - Incident data is defined in `incident_data.py` module for reusability and maintainability
 - Notebooks 4 and 5 share the same incident collection to demonstrate incremental feature addition
